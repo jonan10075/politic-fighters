@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Politic Fighters</title>
+<meta name="description" content="Juego de lucha de sátira política española. Gratis, en el móvil y en el ordenador. Parodia sin ánimo de lucro.">
+<meta name="theme-color" content="#07060c">
+<link rel="icon" href="art/sanchez/portrait.webp">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://politicfighters.es/">
+<meta property="og:title" content="Politic Fighters">
+<meta property="og:description" content="Elige político y resuélvelo a tortas. Gratis y sin instalar nada: se juega en el móvil.">
+<meta property="og:image" content="https://politicfighters.es/art/compartir.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; background: #07060c; overflow: hidden;
+    font-family: "Arial Black", "Segoe UI", Impact, sans-serif; color: #fff;
+    -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: none; }
+  #app { position: absolute; left: 0; top: 0; width: 100%; height: 100%; transform-origin: 0 0; overflow: hidden; }
+  #safe { position: fixed; visibility: hidden; pointer-events: none; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+  [hidden] { display: none !important; }
+  #boot { position: fixed; inset: 0; z-index: 50; background: #07060c; color: #ffe066; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 24px; font-style: italic; }
+  #stage { position: absolute; left: 50%; top: 50%; width: 1280px; height: 720px;
+    transform: translate(-50%, -50%) scale(var(--s, 1)); transform-origin: 50% 50%; overflow: hidden;
+    background: #000; box-shadow: 0 0 60px rgba(0,0,0,.8); }
+  #game { position: absolute; left: 0; top: 0; width: 1280px; height: 720px;
+    image-rendering: pixelated; image-rendering: crisp-edges; }
+
+  /* ---------- HUD ---------- */
+  #hud { position: absolute; inset: 0; pointer-events: none; display: none; }
+  #hud.on { display: block; }
+  .side { position: absolute; top: 14px; width: 580px; height: 140px; }
+  .side.p1 { left: 18px; }
+  .side.p2 { right: 18px; }
+  .portrait { position: absolute; top: 0; width: 132px; height: 132px; border: 5px solid #fff;
+    border-radius: 14px; overflow: hidden; background: #222; z-index: 2;
+    box-shadow: 0 6px 0 rgba(0,0,0,.45), inset 0 0 0 3px #000; }
+  .p1 .portrait { left: 0; }
+  .p2 .portrait { right: 0; }
+  .portrait img { width: 100%; height: 100%; display: block; }
+  .p2 .portrait img { transform: scaleX(-1); }
+  .portrait.hurt { animation: hurt .25s; }
+  @keyframes hurt { 0% { filter: brightness(3) saturate(0); transform: translateX(-6px); }
+    50% { transform: translateX(6px); } 100% { filter: none; transform: none; } }
+  .bar { position: absolute; top: 38px; width: 450px; height: 34px; background: #3a0d12;
+    border: 4px solid #fff; border-radius: 6px; overflow: hidden; box-shadow: 0 5px 0 rgba(0,0,0,.45); }
+  .p1 .bar { left: 120px; border-left: none; border-radius: 0 6px 6px 0; }
+  .p2 .bar { right: 120px; border-right: none; border-radius: 6px 0 0 6px; }
+  .bar .trail, .bar .fill { position: absolute; top: 0; bottom: 0; }
+  .p1 .bar .trail, .p1 .bar .fill { left: 0; }
+  .p2 .bar .trail, .p2 .bar .fill { right: 0; }
+  .bar .trail { background: #ff3b3b; transition: width .6s ease-in .25s; }
+  .bar .fill { background: linear-gradient(#fff36b, #ffc21a 55%, #e88f00); }
+  .bar .fill.low { background: linear-gradient(#ff9b6b, #ff5a1a 55%, #c22800); animation: blink .5s infinite alternate; }
+  @keyframes blink { to { filter: brightness(1.5); } }
+  .name { position: absolute; top: 80px; font-size: 26px; letter-spacing: 2px;
+    text-shadow: 3px 3px 0 #000, -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000; }
+  .p1 .name { left: 148px; }
+  .p2 .name { right: 148px; }
+  .wins { position: absolute; top: 84px; display: flex; gap: 8px; }
+  .p1 .wins { left: 500px; }
+  .p2 .wins { right: 500px; }
+  .wins i { width: 22px; height: 22px; border-radius: 50%; border: 3px solid #fff; background: #222; display: block; }
+  .wins i.on { background: radial-gradient(#fff 15%, #ffcc00 40%, #d66b00); box-shadow: 0 0 10px #ffcc00; }
+  #timer { position: absolute; top: 22px; left: 50%; transform: translateX(-50%); width: 96px; text-align: center;
+    font-size: 62px; line-height: 1; color: #ffe066;
+    text-shadow: 4px 4px 0 #000, -3px -3px 0 #000, 3px -3px 0 #000, -3px 3px 0 #000; }
+  .combo { position: absolute; top: 190px; font-size: 40px; color: #ffe066; font-style: italic; opacity: 0;
+    text-shadow: 3px 3px 0 #b3001b, -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000; transition: opacity .3s; }
+  .combo.show { opacity: 1; transition: none; }
+  #combo1 { left: 40px; }
+  #combo2 { right: 40px; text-align: right; }
+
+  /* ---------- Mensajes centrales ---------- */
+  #msg { position: absolute; left: 0; right: 0; top: 250px; text-align: center; pointer-events: none;
+    font-size: 96px; font-style: italic; letter-spacing: 4px; color: #fff; opacity: 0;
+    text-shadow: 6px 6px 0 #b3001b, -4px -4px 0 #000, 4px -4px 0 #000, -4px 4px 0 #000, 0 0 30px rgba(255,80,40,.8); }
+  #msg.show { animation: pop 1.3s ease-out forwards; }
+  #msg.stay { animation: popStay .4s ease-out forwards; }
+  #msg.win { top: 150px; font-size: 60px; letter-spacing: 2px; }
+  #msg small { display: block; font-size: 34px; letter-spacing: 1px; font-style: normal; margin-top: 14px;
+    text-shadow: 3px 3px 0 #000, -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000; }
+  @keyframes pop { 0% { opacity: 0; transform: scale(2.6); } 15% { opacity: 1; transform: scale(1); }
+    80% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(1.1); } }
+  @keyframes popStay { 0% { opacity: 0; transform: scale(2.6); } 100% { opacity: 1; transform: scale(1); } }
+
+  /* ---------- Pantallas ---------- */
+  .screen { position: absolute; inset: 0; display: none; flex-direction: column; align-items: center;
+    justify-content: center; background: rgba(8,4,20,.55); }
+  .screen.on { display: flex; }
+  .logo { font-size: 118px; line-height: .92; text-align: center; font-style: italic; letter-spacing: 2px;
+    background: linear-gradient(#fff 10%, #ffe066 45%, #ff7a00 70%, #d6001c); -webkit-background-clip: text;
+    background-clip: text; color: transparent; filter: drop-shadow(6px 6px 0 #000) drop-shadow(0 0 18px rgba(255,90,0,.6));
+    transform: rotate(-4deg); }
+  .logo span { display: block; font-size: 60px; letter-spacing: 18px; }
+  #scrTitle { justify-content: flex-start; padding-top: 28px; overflow: hidden; }
+  #scrTitle .menu { margin-top: 12px; gap: 7px; }
+  #scrTitle .menu button { font-size: 25px; padding: 4px 36px; }
+  #scrTitle .sub { margin-top: 10px; }
+  #scrTitle #disc { font-size: 14px; margin-top: 8px; opacity: .8; letter-spacing: 0; max-width: 1080px; text-align: center; line-height: 1.3; }
+  body.touch #scrTitle #disc { font-size: 16px; max-width: 1230px; margin-top: 4px; }
+  .logoimg { height: 250px; max-width: 760px; object-fit: contain; margin-top: 0; filter: drop-shadow(0 6px 14px rgba(0,0,0,.7)); }
+  /* Entrada del logo a golpe (como un arcade) y luego late; nunca pasa de su tamaño + 3 %, así no se corta */
+  #scrTitle.on .logoimg { animation: logoIn .55s cubic-bezier(.2,1.6,.4,1) both, logoBeat 1.6s ease-in-out .7s infinite; }
+  @keyframes logoIn { 0% { opacity: 0; transform: scale(2.4) rotate(-4deg); filter: brightness(4) drop-shadow(0 0 0 #000); }
+    60% { opacity: 1; transform: scale(.96) rotate(1deg); filter: brightness(1.6) drop-shadow(0 6px 14px rgba(0,0,0,.7)); }
+    100% { transform: scale(1); filter: drop-shadow(0 6px 14px rgba(0,0,0,.7)); } }
+  @keyframes logoBeat { 0%, 100% { transform: scale(1); filter: drop-shadow(0 6px 14px rgba(0,0,0,.7)); }
+    8% { transform: scale(1.03); filter: brightness(1.25) drop-shadow(0 0 18px rgba(255,120,40,.8)); } }
+  #scrTitle.on .menu { animation: menuIn .4s ease-out .45s both; }
+  @keyframes menuIn { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  .sub { margin-top: 26px; font-size: 22px; color: #ffd6e0; letter-spacing: 2px; text-shadow: 2px 2px 0 #000; }
+  .menu { margin-top: 40px; display: flex; flex-direction: column; gap: 14px; align-items: center; }
+  .menu button { pointer-events: auto; font: inherit; font-size: 34px; color: #fff; background: #1d1240;
+    border: 4px solid #6a5acd; border-radius: 12px; padding: 10px 40px; min-width: 520px; cursor: pointer;
+    text-shadow: 2px 2px 0 #000; }
+  .menu button.sel { background: #d6001c; border-color: #fff; transform: scale(1.06); box-shadow: 0 0 24px rgba(255,60,60,.7); }
+  .help { margin-top: 34px; font-family: "Segoe UI", Arial, sans-serif; font-weight: 700; font-size: 18px;
+    color: #cfc8ff; text-align: center; line-height: 1.6; text-shadow: 1px 1px 0 #000; }
+  .help b { color: #ffe066; }
+  .sel-title { font-size: 56px; font-style: italic; text-shadow: 5px 5px 0 #b3001b, -3px -3px 0 #000; }
+  .selwrap { display: flex; align-items: center; gap: 34px; margin-top: 26px; }
+  .selbig { width: 290px; text-align: center; }
+  .selbig .pl { font-size: 24px; color: #ff6b6b; margin-bottom: 8px; text-shadow: 2px 2px 0 #000; }
+  .selbig.p2 .pl { color: #6bb8ff; }
+  .selbig img { width: 260px; height: 260px; display: block; margin: 0 auto; border: 6px solid #ff4d4d; border-radius: 16px;
+    background: #1a1430; box-shadow: 0 0 26px rgba(255,77,77,.5); }
+  .selbig.p2 img { border-color: #4da6ff; box-shadow: 0 0 26px rgba(77,166,255,.5); transform: scaleX(-1); }
+  .selbig .bn { font-size: 34px; margin-top: 10px; text-shadow: 3px 3px 0 #000; }
+  .selbig .bs { font-family: "Segoe UI", Arial, sans-serif; font-weight: 700; font-size: 17px; color: #cfc8ff; min-height: 24px; }
+  .cards { display: grid; grid-template-columns: repeat(6, 90px); gap: 8px; }
+  .card { pointer-events: auto; border: 4px solid #3a3456; border-radius: 10px; background: #120c26; overflow: hidden;
+    cursor: pointer; transition: transform .1s; }
+  .card img { width: 100%; display: block; }
+  .card .cn { font-size: 12px; text-align: center; padding: 3px 0; letter-spacing: 0; white-space: nowrap; overflow: hidden; }
+  .card.p1 { border-color: #ff4d4d; transform: scale(1.08); box-shadow: 0 0 18px rgba(255,77,77,.8); }
+  .card.p2 { border-color: #4da6ff; transform: scale(1.08); box-shadow: 0 0 18px rgba(77,166,255,.8); }
+  /* ---------- Elegir escenario: detrás se ve el escenario marcado ---------- */
+  #scrStage { justify-content: flex-start; padding-top: 22px;
+    background: linear-gradient(rgba(8,4,20,.82), rgba(8,4,20,.15) 24%, rgba(8,4,20,.1) 46%, rgba(8,4,20,.85) 60%, rgba(8,4,20,.92)); }
+  #scrStage .sel-title { font-size: 50px; }
+  #stgVs { font-size: 22px; margin-top: 4px; color: #ffe066; text-shadow: 2px 2px 0 #000; }
+  #stgName { margin-top: 118px; font-size: 44px; font-style: italic; text-align: center; min-height: 52px;
+    background: rgba(8,4,20,.6); padding: 0 22px; border-radius: 10px;
+    text-shadow: 4px 4px 0 #b3001b, -2px -2px 0 #000; }
+  #stgOwn { font-family: "Segoe UI", Arial, sans-serif; font-weight: 700; font-size: 18px; color: #ffe066; min-height: 24px; text-shadow: 2px 2px 0 #000; }
+  .stages { display: grid; grid-template-columns: repeat(6, 150px); gap: 10px; margin-top: 18px; }
+  .stg { pointer-events: auto; cursor: pointer; border: 4px solid #3a3456; border-radius: 8px; background: #120c26; overflow: hidden; transition: transform .08s; }
+  .stg img { width: 100%; height: 53px; object-fit: cover; display: block; }
+  .stg .rnd { height: 53px; display: flex; align-items: center; justify-content: center; font-size: 40px; color: #ffe066;
+    background: repeating-linear-gradient(45deg, #2a1f4d 0 10px, #1a1236 10px 20px); }
+  .stg .sn { font-size: 11px; text-align: center; padding: 2px 3px; white-space: nowrap; overflow: hidden; letter-spacing: 0; }
+  .stg.on { border-color: #ffe066; transform: scale(1.1); box-shadow: 0 0 18px rgba(255,224,102,.85); position: relative; z-index: 1; }
+  #scrStage .help { margin-top: 16px; }
+  #endText { text-align: center; }
+  /* Modo historia: viñeta a pantalla completa con un leve zoom (Ken Burns) y caja de texto abajo */
+  #scrStory { justify-content: flex-end; background: #0b0618; overflow: hidden; cursor: pointer; }
+  #stImg { position: absolute; inset: 0; display: none; }
+  #stImg.on { display: block; }
+  #stImg img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  #stImg.kb img { animation: kb 14s ease-out forwards; }
+  @keyframes kb { from { transform: scale(1.0); } to { transform: scale(1.035); } }
+  #stBox { position: relative; width: 1180px; margin-bottom: 22px; padding: 16px 26px 12px; border: 4px solid #fff;
+    border-radius: 14px; background: rgba(10, 6, 28, .86); box-shadow: 0 0 30px rgba(0,0,0,.7); }
+  .st-t { font-size: 34px; font-style: italic; color: #ffe066; text-shadow: 3px 3px 0 #b3001b; }
+  .st-x { font-family: "Segoe UI", Arial, sans-serif; font-weight: 700; font-size: 21px; line-height: 1.35; margin-top: 6px; color: #fff; }
+  #stLine { display: none; align-items: center; gap: 14px; margin-top: 10px; padding-top: 10px; border-top: 2px solid rgba(255,255,255,.25); }
+  #stLine.on { display: flex; }
+  #stFace { width: 72px; height: 72px; border: 3px solid #fff; border-radius: 10px; flex: none; }
+  #stWho { font-size: 20px; color: #ff6b6b; }
+  #stSay { font-family: "Segoe UI", Arial, sans-serif; font-weight: 800; font-size: 24px; line-height: 1.3; min-height: 31px; color: #fff; }
+  #stLine.nar #stSay { font-style: italic; color: #cfc8ff; }
+  .st-k { font-size: 15px; text-align: right; margin-top: 6px; color: #ffe066; animation: blink 1.1s steps(2) infinite; }
+  @keyframes blink { 50% { opacity: .35; } }
+  #scrOptions, #scrVersus, #scrOnline { justify-content: center; }
+  #onStatus { margin-top: 22px; font-size: 24px; max-width: 1000px; text-align: center; line-height: 1.35; }
+  #onCode { margin-top: 18px; font-size: 96px; letter-spacing: 18px; color: #ffe066; text-shadow: 5px 5px 0 #b3001b, -2px -2px 0 #000; }
+  .onRow { margin-top: 18px; display: flex; gap: 12px; align-items: center; pointer-events: auto; }
+  .onRow input { font: inherit; font-size: 22px; padding: 8px 12px; border: 3px solid #fff; border-radius: 8px; background: #120c26; color: #fff; }
+  #onLink { width: 560px; font-size: 16px; font-family: "Segoe UI", Arial, sans-serif; }
+  #onInput { width: 190px; text-align: center; letter-spacing: 10px; text-transform: uppercase; font-size: 40px; }
+  .onRow button { pointer-events: auto; font: inherit; font-size: 22px; color: #fff; background: #d6001c; border: 3px solid #fff; border-radius: 8px; padding: 8px 18px; cursor: pointer; }
+  #scrOnline .menu { margin-top: 26px; }
+  #scrEnd { justify-content: space-between; padding: 148px 0 40px;
+    background: linear-gradient(rgba(8,4,20,.6), rgba(8,4,20,.72) 20%, rgba(8,4,20,.72) 38%, rgba(8,4,20,0) 48%, rgba(8,4,20,0) 76%, rgba(8,4,20,.65)); }
+  #scrEnd .menu { position: absolute; right: 28px; bottom: 22px; margin-top: 0; }
+  #scrEnd .menu button { min-width: 0; font-size: 24px; padding: 8px 24px; }
+  .padstat { margin-top: 16px; font-family: "Segoe UI", Arial, sans-serif; font-weight: 700; font-size: 20px;
+    color: #9fd8ff; text-shadow: 1px 1px 0 #000; }
+  .padstat.ok { color: #7dff8a; }
+  #padToast { position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); white-space: nowrap;
+    background: rgba(10,8,30,.88); border: 3px solid #7dff8a; border-radius: 12px; padding: 10px 26px;
+    font-family: "Segoe UI", Arial, sans-serif; font-weight: 700; font-size: 22px; color: #fff;
+    opacity: 0; transition: opacity .4s; pointer-events: none; z-index: 5; }
+  #padToast.show { opacity: 1; }
+  #padToast.off { border-color: #ff6b6b; }
+  #soundHint { position: absolute; left: 50%; bottom: 84px; transform: translateX(-50%); white-space: nowrap; display: none;
+    background: rgba(10,8,30,.85); border: 3px solid #ffe066; border-radius: 12px; padding: 6px 20px; z-index: 6;
+    font-family: "Segoe UI", Arial, sans-serif; font-weight: 700; font-size: 20px; color: #ffe066; pointer-events: none;
+    animation: blink 1.2s steps(2) infinite; }
+  #soundHint.on { display: block; }
+  #stage:has(.screen.on:not(#scrTitle)) #soundHint { display: none; }
+  #stage:has(#scrTitle.on) #soundHint { left: 14px; right: auto; top: 12px; bottom: auto; transform: none; font-size: 15px; max-width: 330px; white-space: normal; }
+  @keyframes blink { 50% { opacity: .45; } }
+
+  /* ---------- Mando táctil: transparente, solo las líneas (como el del GTA). Sale solo durante la pelea ---------- */
+  #touch, #tzone { position: absolute; inset: 0; pointer-events: none; display: none; z-index: 10; }
+  body.touch.playing #touch, body.touch.playing #tzone { display: block; }
+  body.touch.playing #tzone { pointer-events: auto; touch-action: none; }
+  #joy { position: absolute; border-radius: 50%; border: 2px solid rgba(255,255,255,.5); background: rgba(255,255,255,.06); filter: drop-shadow(0 0 2px rgba(0,0,0,.6)); }
+  #joy.on { border-color: rgba(255,255,255,.8); }
+  #knob { position: absolute; left: 50%; top: 50%; width: 42%; height: 42%; margin: -21% 0 0 -21%; border-radius: 50%;
+    border: 2px solid rgba(255,255,255,.7); background: rgba(255,255,255,.16); }
+  .tb { position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+    border-radius: 50%; border: 2px solid rgba(255,255,255,.55); background: rgba(10,6,25,.2); color: #fff;
+    filter: drop-shadow(0 0 2px rgba(0,0,0,.6)); }
+  .tb.s1, .tb.s2 { border-color: #ffd23c; background: conic-gradient(rgba(255,190,0,.3) var(--c, 100%), rgba(10,6,25,.45) 0); }
+  .tb svg { width: 40%; height: 40%; }
+  .tb span { font-size: calc(var(--u) * .15); line-height: 1.05; letter-spacing: 0; white-space: nowrap; text-shadow: 0 0 3px #000, 1px 1px 0 #000, -1px -1px 0 #000; }
+  .tb span:empty { display: none; }
+  .tb.wait { border-color: rgba(255,255,255,.35); color: rgba(255,255,255,.6); }
+  .tb.on { background: rgba(255,255,255,.35); border-color: #fff; transform: scale(.95); }
+  svg.sy { fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  svg.sy.s2 { color: #ff9ad5; } svg.sy.kick { color: #8fc4ff; } svg.sy.s1 { color: #7dffb0; } svg.sy.punch { color: #ff8f8f; }
+
+  /* ---------- Pausa, volver y pantalla completa ---------- */
+  .ib { position: absolute; z-index: 11; font: inherit; color: #fff; background: rgba(10,6,25,.45); border: 2px solid rgba(255,255,255,.55);
+    border-radius: 10px; cursor: pointer; text-shadow: 1px 1px 0 #000; }
+  #pz { display: none; left: 50%; top: calc(50% - var(--s) * 268px); width: 46px; height: 32px; margin-left: -23px; font-size: 13px; letter-spacing: 2px; padding-left: 2px; }
+  body.playing #pz { display: block; }
+  #bk { left: max(10px, env(safe-area-inset-left)); top: 10px; height: 42px; padding: 0 14px; font-size: 14px; background: rgba(10,6,25,.75); }
+  #fs { right: max(10px, env(safe-area-inset-right)); top: 10px; width: 44px; height: 42px; font-size: 20px; }
+  body.playing #fs, #app:has(#scrEnd.on) #fs { display: none; }
+  #app:has(#scrEnd.on) #bk { top: auto; bottom: 14px; }
+  #stage:has(#scrEnd.on) .combo { display: none; }
+  #stSkip { right: 24px; top: 24px; font-size: 24px; padding: 14px 22px; background: rgba(10,6,25,.75); z-index: 3; }
+  #scrPause, #scrLoad { z-index: 7; background: rgba(8,4,20,.86); }
+  #scrPause .pw { display: flex; gap: 70px; align-items: center; margin-top: 24px; }
+  #scrPause .menu { margin-top: 0; }
+  #scrPause .menu button { min-width: 430px; font-size: 32px; padding: 16px 24px; }
+  /* Botones del luchador (carga y pausa) */
+  .ctlw { display: flex; gap: 26px; justify-content: center; }
+  .ctl { width: 440px; background: rgba(20,12,48,.9); border: 4px solid #ffd23c; border-radius: 14px; padding: 12px 22px 14px; }
+  .ct { font-size: 19px; color: #ffe066; margin: 6px 0 4px; }
+  .cr { display: flex; align-items: center; gap: 16px; font-size: 22px; padding: 2px 0; }
+  .cr.sp { font-size: 27px; line-height: 1.2; padding: 5px 0; }
+  .cr.sp .sy { height: 44px; }
+  .cr.sp b.sy { height: auto; }
+  .cr i { font-style: normal; }
+  .cr .sy { flex: none; width: 54px; height: 34px; text-align: center; }
+  .cr b.sy { height: auto; border: 3px solid #fff; border-radius: 9px; font-size: 21px; line-height: 1.25; background: #1d1240; }
+  .cn2 { font-family: "Segoe UI", Arial, sans-serif; font-weight: 700; font-size: 18px; line-height: 1.35; color: #cfc8ff; margin-top: 8px; }
+  #scrLoad { justify-content: center; cursor: pointer; background: radial-gradient(circle at 50% 40%, #5a1030, #14061f 75%); }
+  .ldw { display: flex; align-items: center; gap: 34px; }
+  .ldp { width: 290px; text-align: center; font-size: 30px; text-shadow: 3px 3px 0 #000; }
+  .ldp img { width: 270px; height: 270px; border: 6px solid #ff4d4d; border-radius: 16px; display: block; margin: 0 auto 10px; }
+  .ldp.r img { border-color: #4da6ff; transform: scaleX(-1); }
+  #ldCtl.two .ctl { width: 300px; padding: 10px 14px; }
+  #ldCtl.two .cr.sp { font-size: 21px; }
+  #ldCtl.two { gap: 12px; }
+  .ldw:has(.two) .ldp { width: 210px; font-size: 24px; } .ldw:has(.two) .ldp img { width: 200px; height: 200px; }
+  #pzCtl.two .ctl { width: 300px; padding: 10px 14px; } #pzCtl.two .cr.sp { font-size: 21px; } #pzCtl.two { gap: 12px; }
+  #ldGo { margin-top: 26px; font-size: 38px; color: #cfc8ff; text-shadow: 3px 3px 0 #000; }
+  #ldGo.ok { color: #7dff8a; animation: blink 1s steps(2) infinite; }
+  #ldTip { margin-top: 14px; max-width: 1150px; font-size: 19px; color: #ffe066; text-align: center; }
+  .selbig .bx { font-size: 14px; color: #ffe066; margin-top: 6px; min-height: 36px; line-height: 1.25; text-shadow: 1px 1px 0 #000; }
+
+  /* ---------- En el móvil todo más grande: la pantalla mide la mitad ---------- */
+  body.touch #padStat, body.touch #scrSelect .sub, body.touch .menu + .help, body.touch #scrStage .help { display: none; }
+  body.touch #scrTitle .menu button { font-size: 32px; padding: 7px 36px; }
+  body.touch #scrTitle .logoimg { height: 232px; }
+  body.touch #scrTitle .sub { margin-top: 6px; }
+  body.touch #scrTitle #tip { font-size: 20px !important; }
+  body.touch #scrSelect .selwrap { gap: 22px; margin-top: 14px; }
+  body.touch .cards { grid-template-columns: repeat(6, 118px); gap: 10px; }
+  body.touch .card .cn { font-size: 17px; }
+  body.touch .selbig { width: 200px; }
+  body.touch .selbig img { width: 190px; height: 190px; }
+  body.touch .selbig .bn { font-size: 26px; }
+  body.touch .selbig .bs, body.touch .selbig .bx { display: none; }
+  body.touch #selHelp { margin-top: 14px; font-size: 22px; }
+  body.touch #scrStage { padding-top: 10px; }
+  body.touch #stgVs { font-size: 26px; }
+  body.touch #stgName { margin-top: 40px; }
+  body.touch .stages { grid-template-columns: repeat(6, 188px); gap: 10px; margin-top: 12px; }
+  body.touch .stg img, body.touch .stg .rnd { height: 68px; }
+  body.touch .stg .sn { font-size: 17px; }
+  body.touch .stg.on { transform: scale(1.05); }
+  body.touch .st-x { font-size: 27px; } body.touch #stSay { font-size: 30px; } body.touch #stWho { font-size: 24px; } body.touch .st-k { font-size: 22px; }
+  body.touch #scrOptions .menu button, body.touch #scrVersus .menu button { font-size: 38px; padding: 14px 40px; }
+  body.touch #scrOptions .menu, body.touch #scrVersus .menu { margin-top: 26px; }
+  body.touch #scrEnd .menu button { font-size: 36px; padding: 16px 34px; }
+  body.touch .cn2 { font-size: 22px; } body.touch .ct { font-size: 21px; }
+  body.touch #ldTip { font-size: 24px; }
+  body.touch #scrTitle #tip { letter-spacing: 0; white-space: nowrap; }
+  body.touch #padToast { font-size: 28px; }
+  body.touch .onRow button { font-size: 30px; padding: 12px 24px; } body.touch #onStatus { font-size: 30px; }
+</style>
+</head>
+<body>
+<div id="safe"></div>
+<div id="boot"><div id="bootT">CARGANDO...</div></div>
+<script>
+  // si el juego no arranca (mala cobertura), un toque lo vuelve a intentar
+  setTimeout(function () { var b = document.getElementById("boot"); if (b) { document.getElementById("bootT").textContent = "NO CARGA. TOCA PARA REINTENTAR"; b.onclick = function () { location.reload(); }; } }, 25000);
+</script>
+<div id="app">
+<div id="stage">
+  <canvas id="game" width="640" height="360"></canvas>
+
+  <div id="hud">
+    <div class="side p1">
+      <div class="portrait" id="por1"><img alt=""></div>
+      <div class="bar"><div class="trail" id="trail1"></div><div class="fill" id="fill1"></div></div>
+      <div class="name" id="name1"></div>
+      <div class="wins" id="wins1"><i></i><i></i></div>
+    </div>
+    <div class="side p2">
+      <div class="portrait" id="por2"><img alt=""></div>
+      <div class="bar"><div class="trail" id="trail2"></div><div class="fill" id="fill2"></div></div>
+      <div class="name" id="name2"></div>
+      <div class="wins" id="wins2"><i></i><i></i></div>
+    </div>
+    <div id="timer">99</div>
+    <div class="combo" id="combo1"></div>
+    <div class="combo" id="combo2"></div>
+  </div>
+
+  <div id="msg"></div>
+  <div id="padToast"></div>
+  <div id="soundHint" data-i18n="soundHint">🔈 Click or press any key to turn the sound on</div>
+
+  <div class="screen on" id="scrTitle">
+    <img class="logoimg" src="art/logo.webp?v=47" alt="Politics &amp; Showbiz Fighter">
+    <div class="sub" data-i18n="sub">PARODIA SIN ÁNIMO DE LUCRO</div>
+    <div class="sub" data-i18n="disc" id="disc">Political satire. Every character is a caricature; lines are parody or public quotes, not statements of fact. Ongoing cases: presumption of innocence applies. No affiliation with any party, show or brand.</div>
+    <div class="menu" id="titleMenu">
+      <button data-mode="story" class="sel" data-i18n="mStory">STORY MODE</button>
+      <button data-mode="cpu" data-i18n="mVs">VERSUS CPU</button>
+      <button data-mode="2p" data-i18n="mP2">2 PLAYERS</button>
+      <button id="btnOptions" data-i18n="mOpts">OPTIONS</button>
+    </div>
+    <div class="sub" id="tip" style="font-size:18px;margin-top:12px;color:#ffe066;min-height:24px"></div>
+    <div class="padstat" id="padStat">🎮 ¿Mando? Pulsa cualquier botón para que el navegador lo detecte</div>
+  </div>
+
+  <div class="screen" id="scrSelect">
+    <div class="sel-title" data-i18n="selTitle">SELECT YOUR FIGHTER</div>
+    <div class="sub" style="margin-top:6px;font-size:20px" data-i18n="selSub">Or your coalition partner. Same thing.</div>
+    <div class="selwrap">
+      <div class="selbig" id="sel1"><div class="pl">PLAYER 1</div><img alt=""><div class="bn"></div><div class="bs"></div><div class="bx"></div></div>
+      <div class="cards" id="cards"></div>
+      <div class="selbig p2" id="sel2"><div class="pl">CPU</div><img alt=""><div class="bn"></div><div class="bs"></div><div class="bx"></div></div>
+    </div>
+    <div class="help" id="selHelp"></div>
+  </div>
+
+  <div class="screen" id="scrStage">
+    <div class="sel-title" data-i18n="stgTitle">SELECT STAGE</div>
+    <div id="stgVs"></div>
+    <div id="stgName"></div>
+    <div id="stgOwn"></div>
+    <div class="stages" id="stgGrid"></div>
+    <div class="help" data-i18n="stgHelp"></div>
+  </div>
+
+  <div class="screen" id="scrStory">
+    <div id="stImg"><img alt=""></div>
+    <button id="stSkip" class="ib" data-i18n="skip">SALTAR ▶▶</button>
+    <div id="stBox">
+      <div class="st-t" id="stTitle"></div>
+      <div class="st-x" id="stText"></div>
+      <div id="stLine"><img id="stFace" alt=""><div><div id="stWho"></div><div id="stSay"></div></div></div>
+      <div class="st-k" data-i18n="stHint">J / ENTER / TAP ▶ · ESC: quit</div>
+    </div>
+  </div>
+
+  <div class="screen" id="scrVersus">
+    <div class="sel-title" data-i18n="mP2">2 PLAYERS</div>
+    <div class="menu" id="vsMenu">
+      <button class="sel" id="vsLocal" data-i18n="vsLocal">ON THIS COMPUTER</button>
+      <button data-i18n="vsHost">ONLINE: CREATE ROOM</button>
+      <button data-i18n="vsJoin">ONLINE: JOIN ROOM</button>
+      <button data-i18n="back">BACK</button>
+    </div>
+    <div class="help" style="margin-top:26px;max-width:900px;text-align:center" data-i18n="vsHelp"></div>
+  </div>
+
+  <div class="screen" id="scrOnline">
+    <div class="sel-title" data-i18n="onTitle">ONLINE</div>
+    <div class="sub" id="onStatus"></div>
+    <div id="onCode"></div>
+    <div class="onRow" id="onLinkRow"><input id="onLink" readonly><button id="onShare" data-i18n="share">SHARE</button><button id="onCopy" data-i18n="copy">COPY LINK</button></div>
+    <div class="onRow" id="onJoinRow"><input id="onInput" maxlength="4" autocomplete="off" spellcheck="false" placeholder="ABCD"><button id="onGo" data-i18n="join">JOIN</button></div>
+    <div class="menu"><button id="onBack" class="sel" data-i18n="back">BACK</button></div>
+  </div>
+
+  <div class="screen" id="scrOptions">
+    <div class="sel-title" data-i18n="optTitle">OPTIONS</div>
+    <div class="menu" id="optMenu">
+      <button class="sel" id="optSpeed">GAME SPEED: ◀ 1.40x ▶</button>
+      <button id="optDiff">CPU LEVEL: ◀ MEDIUM ▶</button>
+      <button id="optMusic">MUSIC: ON</button>
+      <button id="optLang">LANGUAGE: ENGLISH</button>
+      <button id="optBack" data-i18n="back">BACK</button>
+    </div>
+    <div class="help" style="margin-top:28px" data-i18n="optHelp">↑ ↓ choose · ← → change · J / Enter confirm · Esc back</div>
+  </div>
+
+  <div class="screen" id="scrLoad">
+    <div class="ldw">
+      <div class="ldp"><img id="ld1" alt=""><div id="ldn1"></div></div>
+      <div class="ctlw" id="ldCtl"></div>
+      <div class="ldp r"><img id="ld2" alt=""><div id="ldn2"></div></div>
+    </div>
+    <div id="ldGo"></div>
+    <div id="ldTip"></div>
+  </div>
+
+  <div class="screen" id="scrPause">
+    <div class="sel-title" data-i18n="pause">PAUSA</div>
+    <div class="pw">
+      <div class="menu" id="pauseMenu">
+        <button class="sel" data-i18n="resume">SEGUIR</button>
+        <button id="pzMusic">MÚSICA</button>
+        <button data-i18n="quit">SALIR AL MENÚ</button>
+      </div>
+      <div class="ctlw" id="pzCtl"></div>
+    </div>
+  </div>
+
+  <div class="screen" id="scrEnd">
+    <div id="endText"></div>
+    <div class="menu"><button class="sel" id="btnAgain" data-i18n="again">PLAY AGAIN</button></div>
+  </div>
+</div>
+
+<div id="tzone"></div>
+<div id="touch"><div id="joy"><div id="knob"></div></div></div>
+<button id="pz" class="ib" aria-label="Pausa">❚❚</button>
+<button id="bk" class="ib" hidden data-i18n="backBtn">◀ VOLVER</button>
+<button id="fs" class="ib" aria-label="Pantalla completa">⛶</button>
+</div>
+
+<script>window.ASSET_V = 47;</script>
+<script src="art/sanchez/sanchez.js?v=47" onerror="this.remove()"></script>
+<script src="art/abascal/abascal.js?v=47" onerror="this.remove()"></script>
+<script src="art/feijoo/feijoo.js?v=47" onerror="this.remove()"></script>
+<script src="art/iglesias/iglesias.js?v=47" onerror="this.remove()"></script>
+<script src="art/chiquito/chiquito.js?v=47" onerror="this.remove()"></script>
+<script src="art/belen/belen.js?v=47" onerror="this.remove()"></script>
+<script src="art/trump/trump.js?v=47" onerror="this.remove()"></script>
+<script src="art/wild/wild.js?v=47" onerror="this.remove()"></script>
+<script src="art/xokas/xokas.js?v=47" onerror="this.remove()"></script>
+<script src="art/puente/puente.js?v=47" onerror="this.remove()"></script>
+<script src="art/zapatero/zapatero.js?v=47" onerror="this.remove()"></script>
+<script src="art/rajoy/rajoy.js?v=47" onerror="this.remove()"></script>
+<script src="art/ayuso/ayuso.js?v=47" onerror="this.remove()"></script>
+<script src="art/rufian/rufian.js?v=47" onerror="this.remove()"></script>
+<script src="art/quiles/quiles.js?v=47" onerror="this.remove()"></script>
+<script src="art/santaolalla/santaolalla.js?v=47" onerror="this.remove()"></script>
+<script src="art/montero/montero.js?v=47" onerror="this.remove()"></script>
+<script src="art/motos/motos.js?v=47" onerror="this.remove()"></script>
+<script src="art/broncano/broncano.js?v=47" onerror="this.remove()"></script>
+<script src="art/fontanero/fontanero.js?v=47" onerror="this.remove()"></script>
+<script src="art/fx/fx.js?v=47" onerror="this.remove()"></script>
+<script src="art/abascal_fx/abascal_fx.js?v=47" onerror="this.remove()"></script>
+<script src="art/feijoo_fx/feijoo_fx.js?v=47" onerror="this.remove()"></script>
+<script src="art/iglesias_fx/iglesias_fx.js?v=47" onerror="this.remove()"></script>
+<script src="art/belen_fx/belen_fx.js?v=47" onerror="this.remove()"></script>
+<script src="art/trump_fx/trump_fx.js?v=47" onerror="this.remove()"></script>
+<script src="art/xokas_fx/xokas_fx.js?v=47" onerror="this.remove()"></script>
+<script src="art/puente_fx/puente_fx.js?v=47" onerror="this.remove()"></script>
+<script src="art/zapatero_fx/zapatero_fx.js?v=47" onerror="this.remove()"></script>
+<script src="art/rajoy_fx/rajoy_fx.js?v=47" onerror="this.remove()"></script>
+<script src="art/ayuso_fx/ayuso_fx.js?v=47" onerror="this.remove()"></script>
+<script src="art/rufian_fx/rufian_fx.js?v=47" onerror="this.remove()"></script>
+<script src="art/quiles_fx/quiles_fx.js?v=47" onerror="this.remove()"></script>
+<script src="art/santaolalla_fx/santaolalla_fx.js?v=47" onerror="this.remove()"></script>
+<script src="art/montero_fx/montero_fx.js?v=47" onerror="this.remove()"></script>
+<script src="art/motos_fx/motos_fx.js?v=47" onerror="this.remove()"></script>
+<script src="art/voz/voces.js?v=47"></script>
+<script src="art/stage/decor/decor.js?v=47" onerror="this.remove()"></script>
+<script src="js/data.js?v=47"></script>
+<script src="js/textos.js?v=47" onerror="this.remove()"></script>
+<script src="js/i18n.js?v=47"></script>
+<script src="js/audio.js?v=47"></script>
+<script src="js/input.js?v=47"></script>
+<script src="js/engine.js?v=47"></script>
+<script src="js/net.js?v=47"></script>
+<script src="js/game.js?v=47"></script>
+</body>
+</html>

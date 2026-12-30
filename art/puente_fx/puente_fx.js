@@ -1,0 +1,2 @@
+window.SPRITES = window.SPRITES || {};
+SPRITES["puente_fx"] = {"height": 100, "animations": {"tuit": {"frames": [{"x": 0, "y": 0, "w": 25, "h": 24, "ax": 12.8, "ay": 24, "front": [-1.8, 12.2, 2, 24]}, {"x": 29, "y": 0, "w": 26, "h": 25, "ax": 13.6, "ay": 25, "front": [-1.6, 12.4, 3, 25]}, {"x": 59, "y": 0, "w": 28, "h": 18, "ax": 14.1, "ay": 18, "front": [-0.1, 13.9, 1, 18]}, {"x": 91, "y": 0, "w": 26, "h": 23, "ax": 12.4, "ay": 23, "front": [-0.4, 13.6, 1, 23]}], "durations": null, "loop": true}}};

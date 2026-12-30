@@ -1,0 +1,2 @@
+window.SPRITES = window.SPRITES || {};
+SPRITES["rajoy_fx"] = {"height": 100, "animations": {"vaso": {"frames": [{"x": 0, "y": 0, "w": 26, "h": 26, "ax": 9.6, "ay": 26, "front": [2.4, 16.4, 0, 26]}, {"x": 30, "y": 0, "w": 33, "h": 27, "ax": 16.5, "ay": 27, "front": [2.5, 16.5, 9, 24]}, {"x": 67, "y": 0, "w": 37, "h": 19, "ax": 14.0, "ay": 19, "front": [2.0, 16.0, 0, 19]}, {"x": 108, "y": 0, "w": 26, "h": 24, "ax": 10.8, "ay": 24, "front": [1.2, 15.2, 0, 22]}], "durations": null, "loop": true}}};

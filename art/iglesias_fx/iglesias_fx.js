@@ -1,0 +1,2 @@
+window.SPRITES = window.SPRITES || {};
+SPRITES["iglesias_fx"] = {"height": 100, "animations": {"chalet": {"frames": [{"x": 0, "y": 0, "w": 196, "h": 177, "ax": 82.6, "ay": 177, "front": [99.4, 113.4, 2, 66]}, {"x": 200, "y": 0, "w": 205, "h": 163, "ax": 83.5, "ay": 163, "front": [107.5, 121.5, 35, 88]}, {"x": 409, "y": 0, "w": 245, "h": 147, "ax": 106.4, "ay": 147, "front": [124.6, 138.6, 4, 40]}, {"x": 658, "y": 0, "w": 206, "h": 140, "ax": 85.5, "ay": 140, "front": [106.5, 120.5, 4, 62]}], "durations": null, "loop": true}}};

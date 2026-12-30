@@ -1,0 +1,10 @@
+# Las salas guardadas no se pueden descargar desde fuera
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^salas/ - [F,L]
+</IfModule>
+<IfModule !mod_rewrite.c>
+  <FilesMatch "\.json$">
+    Require all denied
+  </FilesMatch>
+</IfModule>

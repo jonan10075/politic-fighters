@@ -1,0 +1,105 @@
+// Idioma de la interfaz: español por defecto; en Opciones se puede cambiar a inglés.
+// Los textos largos traducidos (frases de victoria, historia, locutor, consejos) están en textos.js.
+// Los gritos de los bocadillos van siempre en español.
+const UI = {
+  es: {
+    sub: 'PARODIA SIN ÁNIMO DE LUCRO',
+    disc: 'Sátira política. Todos los personajes son caricaturas; las frases son parodia o declaraciones públicas, no afirmaciones de hechos. Casos abiertos: se aplica la presunción de inocencia. Sin relación con ningún partido, programa ni marca.',
+    mStory: 'MODO HISTORIA', mVs: 'COMBATE vs CPU', mP2: '2 JUGADORES', mOpts: 'OPCIONES',
+    soundHint: '🔈 Toca la pantalla o pulsa una tecla para activar el sonido',
+    loading: 'CARGANDO...', loadOk: '¡TOCA PARA PELEAR!', loadOkK: '¡PULSA UN BOTÓN PARA PELEAR!', loadFail: 'NO CARGA. TOCA PARA REINTENTAR', rotate: '📱 Gira el móvil para jugar',
+    ctlSpecials: 'ATAQUES ESPECIALES', ctlMoves: 'GOLPES', ctlHelp: 'Los especiales se van turnando solos<br>Arriba: saltar · Abajo: agacharse<br>Hacia atrás: cubrirse',
+    resume: 'SEGUIR', backBtn: '◀ VOLVER', skip: 'SALTAR ▶▶', quit: 'SALIR AL MENÚ', share: 'COMPARTIR', shareText: 'Te reto a Politic Fighters. Entra en mi sala ({0}):',
+    onWaitHost: 'Sala encontrada. Falta que tu rival vuelva a la pantalla del juego...',
+    padNone: '🎮 ¿Mando? Pulsa cualquier botón para que el navegador lo detecte',
+    padList: 'Jugador {0}: {1}', padOn: '🎮 Mando conectado: {0} (Jugador {1})', padOff: '🎮 Mando desconectado',
+    selTitle: 'ELIGE LUCHADOR', selSub: 'O socio de coalición. Viene a ser lo mismo.',
+    selTap: 'Toca un luchador', selHelp1: '← → ↑ ↓ elegir · J / Enter / toca para confirmar', selHelp2: 'JUGADOR 2: ← → ↑ ↓ elegir · Enter / 1 / toca para confirmar',
+    p1: 'JUGADOR 1', p2tag: 'JUGADOR 2', cpu: 'CPU', storyTag: 'MODO HISTORIA', finalBoss: 'JEFE FINAL',
+    again: 'VOLVER A JUGAR', tPunch: 'PUÑO', tKick: 'PATADA',
+    round: 'RONDA {0}', finalRound: 'RONDA FINAL', fight: '¡A PELEAR!', 'K.O.': 'K.O.', 'TIME!': '¡TIEMPO!', draw: 'EMPATE',
+    wins: '¡GANA {0}!', perfect: '¡PERFECTO!', pause: 'PAUSA', hits: '{0} GOLPES',
+    speedToast: '⏩ Velocidad del juego: {0}', musicOn: '🎵 Música activada', musicOff: '🔇 Música desactivada', langToast: '🌐 Idioma: español',
+    optTitle: 'OPCIONES', optSpeed: 'VELOCIDAD: ◀ {0} ▶', optDiff: 'DIFICULTAD CPU: ◀ {0} ▶', diff_easy: 'FÁCIL', diff_medium: 'MEDIA', diff_hard: 'DIFÍCIL', optMusic: 'MÚSICA: {0}', on: 'SÍ', off: 'NO', optLang: 'IDIOMA: ◀ ESPAÑOL ▶', back: 'VOLVER',
+    optHelp: '↑ ↓ elegir · ← → cambiar · A / Enter confirmar · B / Esc volver',
+    stHint: 'TOCA O PULSA J ▶', theEnd: 'FIN', youLost: 'HAS PERDIDO', retry: 'Toca o pulsa J para reintentar',
+    chapter: 'CAPÍTULO {0}', finalChapter: 'CAPÍTULO FINAL',
+    vsLocal: 'EN ESTE ORDENADOR', vsHost: 'ONLINE: CREAR SALA', vsJoin: 'ONLINE: UNIRSE A UNA SALA',
+    vsHelp: 'Online: uno crea la sala y le pasa el enlace o el código de 4 letras al otro. La pelea va directa entre los dos navegadores.',
+    onTitle: 'PARTIDA ONLINE', onCreating: 'Creando la sala...', onWaiting: 'Sala creada. Pásale a tu rival este código o el enlace, y espera a que entre:',
+    onJoining: 'Buscando la sala {0}...', onConnecting: 'Conectando con tu rival...', onConnected: '🌐 ¡Conectados! Elige luchador',
+    onFailed: 'No se ha podido conectar. Algunas redes (sobre todo móviles o de empresa) bloquean las conexiones directas. Prueba otra vez.',
+    onClosed: 'Tu rival se ha desconectado.', onNoRoom: 'Esa sala no existe o ha caducado.', onNoOffer: 'La sala aún no está lista. Vuelve a intentarlo.',
+    onNoServer: 'El servidor de salas no responde. El modo online necesita el servidor del juego.', onJoinAsk: 'Escribe el código de 4 letras que te ha pasado tu rival:',
+    copy: 'COPIAR ENLACE', copied: '📋 Enlace copiado', join: 'ENTRAR', you: 'TÚ', rival: 'RIVAL', waitRival: 'Esperando a que tu rival elija...',
+    stgTitle: 'ELIGE ESCENARIO', stgHelp: '← → ↑ ↓ elegir · A / Enter confirmar · B / Esc volver', stgOwn: 'ESCENARIO DE {0}',
+    waitStage: 'Tu rival está eligiendo escenario...',
+    stage_random: 'ALEATORIO', stage_congreso: 'CONGRESO', stage_hemiciclo: 'HEMICICLO', stage_moncloa: 'LA MONCLOA', stage_plato: 'PLATÓ DEL DEBATE',
+    stage_sol: 'PUERTA DEL SOL', stage_cloacas: 'CLOACAS DEL ESTADO', stage_carcel: 'MÓDULO DE CORRUPCIÓN', stage_revuelto: 'EL REVUELTO',
+    stage_podcast: 'THE BRO PROJECT', stage_super: 'SÚPER MERCADEMOS', stage_hormiguera: 'LA HORMIGUERA', stage_galapagar: 'CHALÉ DE GALAPAGAR',
+    stage_oval: 'DESPACHO OVAL DORADO', stage_calle: 'CALLE DEL NO ME ENTREGO', stage_stream: 'DIRECTO PATRIO', stage_zasca: 'CENTRO DE MANDO DEL ZASCA',
+    desync: '⚠️ Partida desincronizada: se ha cortado',
+  },
+  en: {
+    sub: 'NON-PROFIT PARODY',
+    disc: 'Political satire. Every character is a caricature; lines are parody or public quotes, not statements of fact. Ongoing cases: presumption of innocence applies. No affiliation with any party, show or brand.',
+    mStory: 'STORY MODE', mVs: 'VERSUS CPU', mP2: '2 PLAYERS', mOpts: 'OPTIONS',
+    soundHint: '🔈 Tap the screen or press any key to turn the sound on',
+    loading: 'LOADING...', loadOk: 'TAP TO FIGHT!', loadOkK: 'PRESS A BUTTON TO FIGHT!', loadFail: 'NOT LOADING. TAP TO RETRY', rotate: '📱 Turn your phone sideways to play',
+    ctlSpecials: 'SPECIAL ATTACKS', ctlMoves: 'MOVES', ctlHelp: 'Specials take turns by themselves<br>Up: jump · Down: crouch<br>Back: block',
+    resume: 'RESUME', backBtn: '◀ BACK', skip: 'SKIP ▶▶', quit: 'QUIT TO MENU', share: 'SHARE', shareText: 'I challenge you to Politic Fighters. Join my room ({0}):',
+    onWaitHost: 'Room found. Waiting for your rival to return to the game screen...',
+    padNone: '🎮 Controller? Press any button so the browser detects it',
+    padList: 'Player {0}: {1}', padOn: '🎮 Controller connected: {0} (Player {1})', padOff: '🎮 Controller disconnected',
+    selTitle: 'SELECT YOUR FIGHTER', selSub: 'Or your coalition partner. Same thing.',
+    selTap: 'Tap a fighter', selHelp1: '← → ↑ ↓ choose · J / Enter / tap to confirm', selHelp2: 'PLAYER 2: ← → ↑ ↓ choose · Enter / 1 / tap to confirm',
+    p1: 'PLAYER 1', p2tag: 'PLAYER 2', cpu: 'CPU', storyTag: 'STORY MODE', finalBoss: 'FINAL BOSS',
+    again: 'PLAY AGAIN', tPunch: 'PUNCH', tKick: 'KICK',
+    round: 'ROUND {0}', finalRound: 'FINAL ROUND', fight: 'FIGHT!', 'K.O.': 'K.O.', 'TIME!': 'TIME!', draw: 'DRAW',
+    wins: '{0} WINS!', perfect: 'PERFECT!', pause: 'PAUSE', hits: '{0} HITS',
+    speedToast: '⏩ Game speed: {0}', musicOn: '🎵 Music on', musicOff: '🔇 Music off', langToast: '🌐 Language: English',
+    optTitle: 'OPTIONS', optSpeed: 'GAME SPEED: ◀ {0} ▶', optDiff: 'CPU LEVEL: ◀ {0} ▶', diff_easy: 'EASY', diff_medium: 'MEDIUM', diff_hard: 'HARD', optMusic: 'MUSIC: {0}', on: 'ON', off: 'OFF', optLang: 'LANGUAGE: ◀ ENGLISH ▶', back: 'BACK',
+    optHelp: '↑ ↓ choose · ← → change · A / Enter confirm · B / Esc back',
+    stHint: 'TAP OR PRESS J ▶', theEnd: 'THE END', youLost: 'YOU LOST', retry: 'Tap or press J to retry',
+    chapter: 'CHAPTER {0}', finalChapter: 'FINAL CHAPTER',
+    vsLocal: 'ON THIS COMPUTER', vsHost: 'ONLINE: CREATE ROOM', vsJoin: 'ONLINE: JOIN A ROOM',
+    vsHelp: 'Online: one player creates the room and sends the link or the 4-letter code to the other. The fight runs directly between both browsers.',
+    onTitle: 'ONLINE MATCH', onCreating: 'Creating the room...', onWaiting: 'Room created. Send your rival this code or the link, and wait for them to join:',
+    onJoining: 'Looking for room {0}...', onConnecting: 'Connecting to your rival...', onConnected: '🌐 Connected! Choose your fighter',
+    onFailed: 'Could not connect. Some networks (especially mobile or office ones) block direct connections. Try again or use another network.',
+    onClosed: 'Your rival disconnected.', onNoRoom: 'That room does not exist or has expired.', onNoOffer: 'The room is not ready yet. Try again.',
+    onNoServer: 'The room server is not answering. Online play needs the game server.', onJoinAsk: 'Type the 4-letter code your rival sent you:',
+    copy: 'COPY LINK', copied: '📋 Link copied', join: 'JOIN', you: 'YOU', rival: 'RIVAL', waitRival: 'Waiting for your rival to choose...',
+    stgTitle: 'SELECT STAGE', stgHelp: '← → ↑ ↓ choose · A / Enter confirm · B / Esc back', stgOwn: "{0}'S STAGE",
+    waitStage: 'Your rival is choosing the stage...',
+    stage_random: 'RANDOM', stage_congreso: 'CONGRESS', stage_hemiciclo: 'THE CHAMBER', stage_moncloa: 'LA MONCLOA', stage_plato: 'DEBATE SET',
+    stage_sol: 'PUERTA DEL SOL', stage_cloacas: 'STATE SEWERS', stage_carcel: 'CORRUPTION WING', stage_revuelto: 'EL REVUELTO',
+    stage_podcast: 'THE BRO PROJECT', stage_super: 'MERCADEMOS', stage_hormiguera: 'LA HORMIGUERA', stage_galapagar: 'GALAPAGAR CHALET',
+    stage_oval: 'GOLDEN OVAL OFFICE', stage_calle: 'NO-SURRENDER STREET', stage_stream: 'PATRIOTIC LIVESTREAM', stage_zasca: 'ZASCA COMMAND CENTRE',
+    desync: '⚠️ Match out of sync: disconnected',
+  },
+};
+
+const Lang = {
+  cur: localStorage.getItem('pf-lang2') === 'en' ? 'en' : 'es',
+  set(l) { this.cur = l; localStorage.setItem('pf-lang2', l); document.documentElement.lang = l; this.apply(); },
+  toggle() { this.set(this.cur === 'es' ? 'en' : 'es'); },
+  // Rellena los elementos con data-i18n="clave"
+  apply() { document.querySelectorAll('[data-i18n]').forEach(el => { el.innerHTML = T(el.dataset.i18n); }); },
+};
+
+function T(key, ...args) {
+  const s = (UI[Lang.cur] && UI[Lang.cur][key]) || UI.en[key] || key;
+  return s.replace(/\{(\d)\}/g, (_, i) => (args[+i] !== undefined ? args[+i] : ''));
+}
+
+// Textos largos según el idioma (si falta la traducción, sale el original)
+const TX = {
+  es: () => Lang.cur === 'es' && typeof TEXTOS !== 'undefined' && TEXTOS.es,
+  fighter: (d, k) => { const E = TX.es(); return (E && E.fighters && E.fighters[d.id] && E.fighters[d.id][k]) || d[k]; },
+  subs: k => { const E = TX.es(); return (E && E.subs && E.subs[k]) || SUBS[k]; },
+  tips: () => { const E = TX.es(); return (E && E.tips) || TIPS; },
+  story: k => { const E = TX.es(); return (E && E.story && E.story[k]) || STORY[k]; },
+  intro: id => { const I = TX.story('intro'); return (I && I[id]) || STORY.intro[id]; },
+  lines: id => (Lang.cur === 'en' && typeof TEXTOS !== 'undefined' && TEXTOS.en && TEXTOS.en.storyLines && TEXTOS.en.storyLines[id]) || STORY.lines[id],
+};
