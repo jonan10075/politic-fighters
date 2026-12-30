@@ -49,5 +49,9 @@ Todos los personajes son caricaturas. El juego es una parodia sin ánimo de lucr
 
 ## Licencia
 
-- **El código** (`index.html`, `js/`, `servidor/`, `api/`, `functions/` y `tools/`) tiene licencia [MIT](LICENSE): puedes usarlo, cambiarlo y compartirlo.
-- **Los dibujos, la música, las voces y el logotipo** (`art/`) no entran en esa licencia. Están aquí para que el juego funcione, pero no se pueden reutilizar en otros proyectos.
+Puedes usar todo lo que hay aquí: el código, los dibujos, la música, las voces y el logotipo. También puedes cambiarlo y utilizarlo en proyectos comerciales. Solo hay una condición: **mencionar de dónde sale**. Por ejemplo:
+
+> Politic Fighters, de jonan10075 · https://politicfighters.es
+
+- **El código** tiene licencia [MIT](LICENSE). Conserva el aviso de autoría que hay en ese archivo.
+- **Los dibujos, la música, las voces y el logotipo** (`art/`) tienen licencia [CC BY 4.0](art/LICENCIA.md). En ese archivo se explica hasta dónde llega: no da permiso sobre la imagen de las personas parodiadas.
