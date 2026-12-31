@@ -11,6 +11,28 @@ Juego de lucha en 2D, de parodia, con políticos y gente de la televisión. Func
 - Modo historia, contra la máquina, dos jugadores y partidas por internet
 - Teclado, mando y controles táctiles
 
+## Haz tu propio juego, sin saber programar
+
+Copia este texto y pégalo en tu asistente de IA (Claude, ChatGPT o el que uses):
+
+```
+Quiero hacer mi propio juego de lucha
+a partir de este, y no sé programar:
+https://github.com/jonan10075/politic-fighters
+
+Lee su archivo GUIA_PARA_TU_IA.md
+y síguelo paso a paso.
+
+Hazme las preguntas de una en una, con
+palabras sencillas y ejemplos para elegir.
+Enséñame el plan antes de crear nada.
+Avísame antes de gastar dinero.
+```
+
+Tu asistente leerá [la guía](GUIA_PARA_TU_IA.md) y te irá preguntando: de qué va tu juego, quiénes pelean, qué lanza cada uno y dónde. Tú decides, juegas y le dices qué cambiar.
+
+Funciona mejor con un asistente que pueda trabajar con los archivos de tu ordenador, como Claude Code. Crear los dibujos puede tener un coste, según el generador de imágenes que uses.
+
 ## Ponerlo en marcha
 
 Hace falta [Node.js](https://nodejs.org) 18 o superior. No hay que instalar nada más.
@@ -34,6 +56,8 @@ Después abre `http://localhost:8765` en el navegador.
 | `js/audio.js` | La música, las voces y los golpes |
 | `js/i18n.js`, `js/textos.js` | Los textos y sus traducciones |
 | `servidor/salas.mjs` | El servidor que junta a los dos jugadores (`api/` y `functions/` son alternativas) |
+| `GUIA_PARA_TU_IA.md` | Los pasos para que un asistente de IA te ayude a hacer el tuyo |
+| `tools/preparar.py` | Mete en el juego los dibujos y las músicas nuevas |
 | `tools/intro_music.py` | La música de la portada, compuesta con código |
 | `art/` | Dibujos, escenarios, músicas y voces |
 
