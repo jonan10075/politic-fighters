@@ -65,7 +65,17 @@ Está hecho con JavaScript, sin librerías externas.
 
 ## Cómo se ha hecho
 
-El código se ha escrito con Claude. Los dibujos, las músicas de los escenarios y la voz del locutor también se han creado con inteligencia artificial.
+Pidiéndoselo a Claude con mensajes normales. Un mensaje así se llama *prompt*. Estos son algunos:
+
+| Mi prompt | Qué pasó |
+|---|---|
+| «Quiero un juego de lucha como los de Super Nintendo, con políticos españoles» | Claude ya sabe cómo eran aquellos juegos y recreó algo parecido |
+| «Haz una prueba con Pedro Sánchez, en pixel art y sin fondo» | El primer luchador. El pixel art es el estilo de los videojuegos de los noventa. Lo dibuja GPT Image 2.6 |
+| «Genera el mismo personaje en varias posturas, como si fuera un GIF» | Una imagen con la patada entera. El juego pasa los dibujos muy deprisa y parece que se mueve |
+| «Quiero unas cloacas como las de las Tortugas Ninja» | Un escenario, hecho con GPT Image 2.5 |
+| «Que Pedro Sánchez llame a Broncano. Sale, da un puñetazo y desaparece» | Claude escribió el código y lo metió en el juego |
+| «Haz una canción para cada escenario» | Las canciones son de Suno y el locutor es una voz de ElevenLabs |
+| «Súbelo a mi servidor y lo pruebo en el móvil» | Claude contrató y configuró el servidor, donde está guardado el juego. El dominio, politicfighters.es, es la dirección de la web |
 
 ## Es sátira
 

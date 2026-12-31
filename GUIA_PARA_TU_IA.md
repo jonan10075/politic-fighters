@@ -22,6 +22,22 @@ No hay que empezar de cero. El motor, los controles, el móvil, los menús y la 
 
 **Lo que no haces sin su permiso:** gastar dinero, publicar algo en internet, borrar archivos o crear cuentas a su nombre.
 
+### Lo primero: explícale qué vais a hacer
+
+Da por hecho que no sabe nada del tema. Antes de la primera pregunta, cuéntaselo en tres mensajes cortos. Después de cada uno, pregúntale si se entiende.
+
+1. **En una frase.** «Vas a tener un juego de lucha para dos, como los de las recreativas, con los personajes que tú quieras. Se abre en el navegador, como una página web. No hay que instalarlo para jugar».
+2. **Con un poco más de detalle.** De qué piezas está hecho y de dónde sale cada una:
+   - **Los luchadores** son dibujos. A un generador de imágenes se le pide el mismo personaje en varias posturas. El juego enseña esos dibujos muy deprisa, uno detrás de otro, y parece que se mueve.
+   - **Los escenarios** son un dibujo muy ancho, que hace de fondo.
+   - **El código** son las órdenes que le dicen al juego qué pasa al pulsar cada botón. Las escribes tú, no la persona.
+   - **La música y las voces** son archivos de sonido. Puede usar los de este juego o crear otros.
+3. **Los pasos**, en una lista de una línea cada uno: elegir la idea, dibujar un luchador, darle movimiento, meterlo en el juego, repetir con el segundo, hacer el escenario, jugar y corregir, y publicarlo si quiere.
+
+Enséñale también [politicfighters.es](https://politicfighters.es), para que vea el resultado antes de empezar.
+
+En cada paso, dile siempre tres cosas: **qué vas a hacer, qué va a ver y qué necesitas que decida**.
+
 ## 2. Antes de preguntar, mira qué puedes hacer tú
 
 | Si tú puedes… | Entonces |
@@ -31,7 +47,23 @@ No hay que empezar de cero. El motor, los controles, el móvil, los menús y la 
 | Crear imágenes | Úsalo para los dibujos |
 | No crear imágenes | Dale el texto listo para copiar en un generador de imágenes y dile con qué nombre guardar cada archivo |
 
-Para los dibujos hace falta un generador que admita **una imagen de referencia** y **fondo transparente**. En este juego se usó GPT Image.
+Para los dibujos hace falta un generador que admita **una imagen de referencia** y **fondo transparente**. En este juego se usó GPT Image: la versión 2.6 para los luchadores, porque mantiene muy bien la misma cara y la misma ropa en pixel art, y la 2.5 para los escenarios, porque saca más detalle.
+
+### Qué hace falta y para qué sirve
+
+Enséñale solo lo que vaya a necesitar, y explícale cada cosa cuando toque, no todo de golpe.
+
+| Qué | Para qué | ¿Obligatorio? |
+|---|---|---|
+| Un asistente de IA que trabaje en su ordenador | Escribe el código, prepara los dibujos y arregla los fallos | Muy recomendable |
+| Un generador de imágenes | Los luchadores y los escenarios | Sí |
+| [Node.js](https://nodejs.org), gratis | Abre el juego en su ordenador para probarlo | Sí |
+| [Python](https://www.python.org), gratis | Convierte los dibujos en archivos del juego | Sí |
+| Suno u otro generador de música | Canciones nuevas | No: puede usar las de aquí |
+| ElevenLabs u otro generador de voz | La voz del locutor | No: puede usar la de aquí |
+| Un alojamiento y un dominio | Que lo jueguen otras personas (apartado 10) | Solo si quiere publicarlo |
+
+**Las claves.** Algunos servicios dan una clave para que tú puedas usarlos. Es como una contraseña: quien la tenga puede gastar su dinero. Que la guarde en su ordenador, nunca dentro de la carpeta del juego, y que no la enseñe en capturas ni en vídeos. Antes de publicar, comprueba tú que no hay ninguna en los archivos.
 
 ## 3. Las preguntas
 
@@ -256,13 +288,43 @@ Si cambias archivos y no se ve el cambio, sube el número de versión en todo `i
 
 Pregunta antes. Una vez publicado, lo puede ver cualquiera.
 
-El juego es una carpeta de archivos y funciona en cualquier alojamiento de páginas web, incluidos los gratuitos (GitHub Pages, Cloudflare Pages o Netlify). **No publiques las carpetas `originales`**: pesan mucho y no hacen falta.
+Explícaselo así: «Ahora el juego está solo en tu ordenador. Para que jueguen otros, hay que dejar una copia en un ordenador que esté siempre encendido y conectado a internet. Eso es un **servidor**. Y para que la gente lo encuentre hace falta una dirección, como `minombre.es`. Eso es un **dominio**».
 
-Las partidas por internet son lo único que necesita algo más: `servidor/salas.mjs` en un servidor propio, `api/signal.php` en un alojamiento con PHP o `functions/api/signal.js` en Cloudflare. Para empezar, deja el juego sin ellas.
+Hay dos caminos. Recomienda el primero si es su primera vez.
+
+**Camino 1: gratis y sencillo.** El juego es una carpeta de archivos y funciona en cualquier alojamiento de páginas web, incluidos los gratuitos (GitHub Pages, Cloudflare Pages o Netlify).
+
+1. La persona crea una cuenta en uno de ellos. La contraseña la pone siempre ella.
+2. Tú preparas la carpeta y la subes, o le dices dónde arrastrarla.
+3. Le darán una dirección gratuita. Con eso ya se puede compartir.
+
+**Camino 2: servidor propio y dominio.** Es lo que usa Politic Fighters. El servidor lo contrató y lo configuró Claude; el dominio se compró aparte.
+
+1. **El servidor.** Busca los precios actuales, recomienda uno pequeño (este juego pesa poco) y enséñale cuánto cuesta al mes. Los datos personales y el pago los pone la persona.
+2. **La configuración**, que haces tú: entrar en el servidor, instalar el programa que muestra páginas web, subir la carpeta del juego y activar la conexión segura (el candado del navegador).
+3. **El dominio.** Mira qué nombres están libres y dale tres opciones con su precio al año. Lo compra ella.
+4. **Unirlos.** En la web donde compró el dominio hay que indicar la dirección del servidor. Hazlo tú si puedes, o dile exactamente qué escribir y en qué casilla. Puede tardar unas horas en funcionar.
+5. **Actualizar.** A partir de ahí, basta con que te diga: «Súbelo a mi servidor y lo pruebo en el móvil». Guarda antes una copia de lo que haya publicado.
+
+En los dos casos, **no publiques las carpetas `originales`** (pesan mucho y no hacen falta), ni claves, ni archivos personales.
+
+Las partidas por internet necesitan algo más: `servidor/salas.mjs` en un servidor propio, `api/signal.php` en un alojamiento con PHP o `functions/api/signal.js` en Cloudflare. Para empezar, deja el juego sin ellas.
 
 Antes de darle el enlace, prueba en un ordenador y **en un móvil**: que cargue, que se oiga, que respondan los botones y que ningún texto salga cortado.
 
 ## 11. Enseña a la persona a pedir cambios
+
+Un **prompt** es, sencillamente, lo que te escribe. No hace falta saber hacerlo «bien»: basta con decir qué quiere. Estos son algunos de los que se usaron para este juego, con las faltas corregidas. Enséñaselos como ejemplo:
+
+| El prompt | Qué pasa después |
+|---|---|
+| «Quiero un juego de lucha como los de Super Nintendo, con políticos españoles» | El asistente ya sabe cómo eran aquellos juegos y propone uno parecido |
+| «Haz una prueba con Pedro Sánchez, en pixel art y sin fondo» | Un solo dibujo, para ver si se le reconoce antes de hacer los demás |
+| «Genera el mismo personaje en varias posturas, como si fuera un GIF» | Una imagen con el golpe entero, dibujo a dibujo |
+| «Quiero unas cloacas como las de las Tortugas Ninja» | El fondo del escenario |
+| «Que Pedro Sánchez llame a Broncano. Sale, da un puñetazo y desaparece» | Un ataque nuevo: dibujos y código |
+| «No se oye en el móvil» | El asistente busca el fallo, lo arregla y lo comprueba |
+| «Súbelo a mi servidor y lo pruebo en el móvil» | La versión nueva queda publicada |
 
 Cuanto más concreto es lo que cuenta, antes se arregla. Enséñale con ejemplos:
 
